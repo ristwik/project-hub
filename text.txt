@@ -1,0 +1,60 @@
+Project
+
+Here’s the full picture of what was built across this conversation:
+
+Started simple — A basic task manager demo (single file, ~150 lines) to show the concept. You called it out for being too basic. Fair.
+Went deeper — Rebuilt it as a proper app with kanban columns, a real task modal with subtasks, priority/label system, filters, and persistent storage.
+Then the real challenge — You asked for something significantly more complex, with all project assets ready to clone. The result was a full repository:
+
+Project Hub — What’s Inside
+23 files across a clean React + Vite architecture, including:
+	∙	store/ — Custom reactive state management (no Redux/Zustand), with action methods and an activity log
+	∙	constants/ — All shared config in one place (columns, priorities, labels, members)
+	∙	utils/ — Reusable helpers (date formatting, IDs, time-ago)
+	∙	components/ — Fully modular, each view isolated
+5 working views:
+
+
+
+|View            |What it does                                                |
+|----------------|------------------------------------------------------------|
+|**Kanban Board**|Drag-and-drop tasks between columns, quick-add per column   |
+|**Timeline**    |Gantt chart with date bars, today line, overdue highlighting|
+|**Dashboard**   |KPIs, donut + bar charts, team workload, activity feed      |
+|**Team**        |Per-member cards with workload, velocity, overdue alerts    |
+|**Sprints**     |Create sprints, track progress, assign tasks to sprints     |
+
+Plus: global search, priority/assignee filters, keyboard shortcuts, collapsible sidebar, task detail modal with comments and subtasks.
+
+The Honest Ceiling
+What I built is a complete, cloneable frontend. What it doesn’t have — and what a real production app would need — is a backend (API, database, auth), real-time multi-user sync, deployment pipeline, and tests. Those are the next layers, and I can help architect and build all of them. I just can’t deploy or host anything on my own.
+Want to extend it further or build something different entirely?​​​​​​​​​​​​​​​​
+
+Let’s go. I’ll build a complete Node.js + Express backend with SQLite, JWT auth, REST API, and WebSockets for real-time sync — wired to connect directly with the frontend.​​​​​​​​​​​​​​​​
+
+Now the frontend API client that connects the two:​​​​​​​​​​​​​​​​
+
+17 files. Fully wired. Clone both and you have a complete full-stack app.
+
+Run the whole stack
+
+# Terminal 1 — Backend
+unzip project-hub-backend.zip && cd project-hub-backend
+npm install
+cp .env.example .env        # set your JWT_SECRET
+npm run migrate             # creates DB + seeds all data
+npm run dev                 # starts on :4000
+
+# Terminal 2 — Frontend
+cd project-hub
+npm install && npm run dev  # starts on :5173
+
+
+What’s in the backend
+Database (SQLite) — 7 tables: users, tasks, task_labels, subtasks, comments, sprints, activity. WAL mode, foreign keys, proper indexes.
+Auth — Register/login with bcrypt, JWT tokens, authenticate middleware, requireAdmin guard, token refresh.
+Tasks API — Full CRUD, filtering by status/priority/assignee/sprint/label/search, move endpoint for drag-and-drop, subtask and comment sub-routes.
+Sprints — Full CRUD, auto-unassigns tasks on deletion, hydrated with task counts and story point totals.
+Stats — Aggregated analytics: by status, priority, label, per-sprint velocity, per-member workload — all in one query-efficient endpoint.
+WebSockets — JWT-authenticated connections, heartbeat keepalive, broadcasts on every mutation (task:created, task:moved, comment:created, etc.) so multiple browser tabs stay in sync.
+client-api.js — Drop into the frontend’s src/api/ folder. Replaces all the in-memory store calls with real API calls and wires up the WebSocket listener.​​​​​​​​​​​​​​​​
